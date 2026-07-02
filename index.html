@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoTiF Transfer-Timeline</title>
+<style>
+  :root {
+    --navy: #1a365d;
+    --navy-light: #2c5282;
+    --accent: #2b7a78;
+    --bg: #f7f8fa;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --text-light: #718096;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 60px 20px 80px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 14px;
+  }
+  .intro {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 36px;
+    max-width: 560px;
+  }
+  .cards {
+    display: grid;
+    gap: 16px;
+  }
+  .card {
+    display: block;
+    background: var(--card);
+    border-radius: 10px;
+    padding: 24px 26px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover {
+    border-color: var(--accent);
+  }
+  .card .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin: 0;
+  }
+  .card .arrow {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">MoTiF Transfer-Timeline</div>
+  <h1>Transfermomente eintragen und verfolgen</h1>
+  <p class="intro">Dieses Werkzeug hält fest, welche Ereignisse die Projektbeteiligten als Anlass oder Moment für Transfer wahrgenommen haben. Die beiden folgenden Seiten gehören zusammen und greifen auf dieselbe Datengrundlage zu.</p>
+
+  <div class="cards">
+    <a class="card" href="transfer-eingabe.html">
+      <div class="label">Eingabe</div>
+      <h2>Einen Transfermoment eintragen</h2>
+      <p>Formular für Ereignisdatum, Rolle, Transferanlass, Transferereignis und Beschreibung.</p>
+      <span class="arrow">Zum Formular →</span>
+    </a>
+
+    <a class="card" href="transfer-timeline.html">
+      <div class="label">Übersicht</div>
+      <h2>Transfermomente im Überblick</h2>
+      <p>Alle eingetragenen Ereignisse als filterbare Zeitleiste, gruppiert nach Rolle.</p>
+      <span class="arrow">Zur Zeitleiste →</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>
