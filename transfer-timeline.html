@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transfer-Timeline</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vis-timeline/7.7.3/vis-timeline-graph2d.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-timeline/7.7.3/vis-timeline-graph2d.min.css">
+<style>
+  :root {
+    --navy: #1a365d;
+    --navy-light: #2c5282;
+    --accent: #2b7a78;
+    --bg: #f7f8fa;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --text-light: #718096;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 40px 20px 80px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px;
+  }
+  .intro {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 28px;
+    max-width: 720px;
+  }
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .toolbar input[type="text"],
+  .toolbar select {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+  }
+  .toolbar input[type="text"] {
+    min-width: 220px;
+  }
+  .toolbar button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .toolbar button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  #timeline {
+    height: 460px;
+  }
+  .state-message {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+  }
+  .detail-panel {
+    display: none;
+    margin-top: 20px;
+    padding: 20px 24px;
+    border-radius: 8px;
+    background: #f7f8fa;
+    border: 1px solid var(--border);
+  }
+  .detail-panel .row {
+    margin-bottom: 10px;
+  }
+  .detail-panel .row:last-child {
+    margin-bottom: 0;
+  }
+  .detail-panel .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .detail-panel .value {
+    font-size: 14px;
+    color: var(--text);
+  }
+  .footer-link {
+    display: block;
+    text-align: center;
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--text-light);
+  }
+  .footer-link a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .vis-item {
+    border-radius: 6px;
+    border-width: 1px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">MoTiF Transfer-Timeline</div>
+  <h1>Transfermomente im Überblick</h1>
+  <p class="intro">Diese Zeitleiste zeigt alle eingetragenen Transferanlässe und Transferereignisse zwischen dem 1. Februar 2025 und dem 31. Dezember 2027. Jede Spur entspricht einer eintragenden Person oder Rolle. Ein Klick auf ein Ereignis öffnet die vollständige Beschreibung.</p>
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Nach Text oder Rolle suchen">
+    <select id="groupFilter">
+      <option value="">Alle Rollen</option>
+    </select>
+    <button id="resetBtn">Filter zurücksetzen</button>
+    <button id="refreshBtn">Neu laden</button>
+  </div>
+
+  <div class="card">
+    <div id="stateMessage" class="state-message">Daten werden geladen …</div>
+    <div id="timeline" style="display:none;"></div>
+    <div class="detail-panel" id="detailPanel">
+      <div class="row">
+        <div class="label">Ereignisdatum</div>
+        <div class="value" id="detailDatum"></div>
+      </div>
+      <div class="row">
+        <div class="label">Name oder Rolle</div>
+        <div class="value" id="detailName"></div>
+      </div>
+      <div class="row">
+        <div class="label">Transferanlass</div>
+        <div class="value" id="detailAnlass"></div>
+      </div>
+      <div class="row">
+        <div class="label">Transferereignis</div>
+        <div class="value" id="detailEreignis"></div>
+      </div>
+      <div class="row">
+        <div class="label">Beschreibung</div>
+        <div class="value" id="detailBeschreibung"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-link">
+    <a href="transfer-eingabe.html">Eigenen Transfermoment eintragen →</a>
+  </div>
+</div>
+
+<script>
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbwfk1d8wqxnXlID9nzqlEfbI79_8JVhGYQt7qVOvDAUCbK76ytiKN6-0LMHqqicV8pjow/exec";
+  const RANGE_START = "2025-02-01";
+  const RANGE_END = "2027-12-31";
+  const PALETTE = ["#1a365d", "#2b7a78", "#c05621", "#805ad5", "#2f855a", "#b83280", "#2b6cb0", "#975a16"];
+
+  const stateMessage = document.getElementById("stateMessage");
+  const timelineEl = document.getElementById("timeline");
+  const searchInput = document.getElementById("searchInput");
+  const groupFilterEl = document.getElementById("groupFilter");
+  const resetBtn = document.getElementById("resetBtn");
+  const refreshBtn = document.getElementById("refreshBtn");
+  const detailPanel = document.getElementById("detailPanel");
+
+  let allRows = [];
+  let timeline = null;
+  let itemsDataSet = null;
+  let groupsDataSet = null;
+  let groupColours = {};
+
+  function assignColours(names) {
+    groupColours = {};
+    names.forEach((name, i) => {
+      groupColours[name] = PALETTE[i % PALETTE.length];
+    });
+  }
+
+  function getField(row, candidates) {
+    const normalised = {};
+    Object.keys(row).forEach(k => { normalised[k.trim().toLowerCase()] = row[k]; });
+    for (const candidate of candidates) {
+      const value = normalised[candidate.toLowerCase()];
+      if (value !== undefined && value !== "") return value;
+    }
+    return "";
+  }
+
+  const FIELDS = {
+    id: ["ID"],
+    ereignisdatum: ["Ereignisdatum"],
+    name: ["Name oder Rolle"],
+    anlass: ["Transferanlass"],
+    ereignis: ["Transferereignis", "Transfereireignis"],
+    beschreibung: ["Beschreibung"]
+  };
+
+  function buildGroupsAndItems(rows) {
+    const names = [...new Set(rows.map(r => getField(r, FIELDS.name) || "Ohne Angabe"))];
+    assignColours(names);
+
+    const groups = names.map(name => ({ id: name, content: name }));
+
+    const items = rows
+      .filter(r => getField(r, FIELDS.ereignisdatum))
+      .map((r, index) => {
+        const name = getField(r, FIELDS.name) || "Ohne Angabe";
+        const label = getField(r, FIELDS.ereignis) || getField(r, FIELDS.anlass) || "Ohne Titel";
+        const colour = groupColours[name];
+        return {
+          id: getField(r, FIELDS.id) || String(index),
+          group: name,
+          start: getField(r, FIELDS.ereignisdatum),
+          content: label,
+          title: label,
+          style: `background-color:${colour}22;border-color:${colour};color:${colour};`
+        };
+      });
+
+    return { groups, items };
+  }
+
+  function populateGroupFilter(rows) {
+    const names = [...new Set(rows.map(r => getField(r, FIELDS.name) || "Ohne Angabe"))].sort();
+    groupFilterEl.innerHTML = '<option value="">Alle Rollen</option>' +
+      names.map(n => `<option value="${n}">${n}</option>`).join("");
+  }
+
+  function showDetail(row) {
+    document.getElementById("detailDatum").textContent = getField(row, FIELDS.ereignisdatum) || "Keine Angabe";
+    document.getElementById("detailName").textContent = getField(row, FIELDS.name) || "Keine Angabe";
+    document.getElementById("detailAnlass").textContent = getField(row, FIELDS.anlass) || "Keine Angabe";
+    document.getElementById("detailEreignis").textContent = getField(row, FIELDS.ereignis) || "Keine Angabe";
+    document.getElementById("detailBeschreibung").textContent = getField(row, FIELDS.beschreibung) || "Keine Angabe";
+    detailPanel.style.display = "block";
+  }
+
+  function renderTimeline(rows) {
+    const { groups, items } = buildGroupsAndItems(rows);
+
+    groupsDataSet = new vis.DataSet(groups);
+    itemsDataSet = new vis.DataSet(items);
+
+    const options = {
+      start: RANGE_START,
+      end: RANGE_END,
+      min: RANGE_START,
+      max: RANGE_END,
+      stack: true,
+      zoomMin: 1000 * 60 * 60 * 24 * 30,
+      orientation: "top",
+      margin: { item: 10, axis: 20 },
+      tooltip: { followMouse: false }
+    };
+
+    if (timeline) {
+      timeline.destroy();
+    }
+
+    timeline = new vis.Timeline(timelineEl, itemsDataSet, groupsDataSet, options);
+
+    timeline.on("select", function (props) {
+      if (props.items.length === 0) return;
+      const item = itemsDataSet.get(props.items[0]);
+      const row = allRows.find(r => (getField(r, FIELDS.id) || "") === item.id) ||
+                  allRows.find((r, i) => String(i) === item.id);
+      if (row) showDetail(row);
+    });
+  }
+
+  function applyFilters() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const groupTerm = groupFilterEl.value;
+
+    const filtered = allRows.filter(r => {
+      const name = getField(r, FIELDS.name) || "Ohne Angabe";
+      const matchesGroup = !groupTerm || name === groupTerm;
+      const haystack = [
+        getField(r, FIELDS.name), getField(r, FIELDS.anlass), getField(r, FIELDS.ereignis), getField(r, FIELDS.beschreibung)
+      ].join(" ").toLowerCase();
+      const matchesSearch = !searchTerm || haystack.includes(searchTerm);
+      return matchesGroup && matchesSearch;
+    });
+
+    renderTimeline(filtered);
+  }
+
+  async function loadData() {
+    stateMessage.style.display = "block";
+    stateMessage.textContent = "Daten werden geladen …";
+    timelineEl.style.display = "none";
+    detailPanel.style.display = "none";
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    try {
+      const response = await fetch(ENDPOINT, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        stateMessage.textContent = "Der Server hat mit dem Status " + response.status + " geantwortet. Bitte prüfe, ob die Web App weiterhin unter dieser Adresse bereitgestellt ist.";
+        return;
+      }
+
+      const rows = await response.json();
+      allRows = rows;
+
+      if (!rows.length) {
+        stateMessage.textContent = "Es sind noch keine Transfermomente eingetragen. Über das Formular lässt sich der erste Eintrag anlegen.";
+        return;
+      }
+
+      populateGroupFilter(rows);
+      stateMessage.style.display = "none";
+      timelineEl.style.display = "block";
+      renderTimeline(rows);
+    } catch (err) {
+      clearTimeout(timeoutId);
+      const detail = err && err.name === "AbortError" ? "Die Anfrage hat zu lange gedauert." : (err && err.message ? err.message : "Unbekannter Fehler.");
+      stateMessage.textContent = "Die Daten konnten nicht geladen werden. " + detail;
+    }
+  }
+
+  searchInput.addEventListener("input", applyFilters);
+  groupFilterEl.addEventListener("change", applyFilters);
+  resetBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    groupFilterEl.value = "";
+    applyFilters();
+  });
+  refreshBtn.addEventListener("click", loadData);
+
+  loadData();
+</script>
+</body>
+</html>

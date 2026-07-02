@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transfer-Timeline Eingabeformular</title>
+<style>
+  :root {
+    --navy: #1a365d;
+    --navy-light: #2c5282;
+    --accent: #2b7a78;
+    --bg: #f7f8fa;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --text-light: #718096;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 40px 20px 80px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px;
+  }
+  .intro {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 32px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .field {
+    margin-bottom: 22px;
+  }
+  .field:last-of-type {
+    margin-bottom: 0;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--text-light);
+    font-size: 12px;
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+  input[type="text"],
+  input[type="date"],
+  textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+  .actions {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--navy-light);
+  }
+  .btn-primary:disabled {
+    background: var(--border);
+    color: var(--text-light);
+    cursor: not-allowed;
+  }
+  .status {
+    font-size: 13px;
+  }
+  .status.success { color: #276749; }
+  .status.error { color: #c53030; }
+  .success-box {
+    display: none;
+    background: #f0fff4;
+    border: 1px solid #c6f6d5;
+    color: #276749;
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-size: 14px;
+    margin-top: 24px;
+  }
+  .footer-link {
+    display: block;
+    text-align: center;
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--text-light);
+  }
+  .footer-link a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">MoTiF Transfer-Timeline</div>
+  <h1>Einen Transfermoment eintragen</h1>
+  <p class="intro">Trage hier ein Ereignis ein, das Du als Anlass oder als Moment für Transfer wahrgenommen hast. Kein Feld ist verpflichtend. Fällt Dir zu einem Feld nichts ein, lässt Du es einfach leer und trägst nur das ein, was für Dich relevant ist.</p>
+
+  <div class="card">
+    <form id="transferForm" action="https://script.google.com/macros/s/AKfycbwfk1d8wqxnXlID9nzqlEfbI79_8JVhGYQt7qVOvDAUCbK76ytiKN6-0LMHqqicV8pjow/exec" method="POST" target="hiddenFrame">
+      <div class="field">
+        <label for="ereignisdatum">Ereignisdatum <span class="optional">(freiwillig)</span></label>
+        <input type="date" id="ereignisdatum">
+        <div class="hint">Der Zeitpunkt, zu dem das Ereignis stattfindet oder stattgefunden hat.</div>
+      </div>
+
+      <div class="field">
+        <label for="name">Name oder Rolle <span class="optional">(freiwillig)</span></label>
+        <input type="text" id="name" placeholder="z. B. Kursleitung, Projektteam, eigener Name">
+      </div>
+
+      <div class="field">
+        <label for="transferanlass">Transferanlass <span class="optional">(freiwillig)</span></label>
+        <input type="text" id="transferanlass" placeholder="Was hat den Transfer ausgelöst?">
+        <div class="hint">Der Auslöser, aus dem heraus ein Transfermoment entstanden ist. Falls Dir dazu nichts einfällt, kannst Du direkt beim Transferereignis weitermachen.</div>
+      </div>
+
+      <div class="field">
+        <label for="transferereignis">Transferereignis <span class="optional">(freiwillig)</span></label>
+        <input type="text" id="transferereignis" placeholder="Worin hat sich der Transfer vollzogen?">
+        <div class="hint">Das konkrete Geschehen, in dem der Transfer sichtbar geworden ist.</div>
+      </div>
+
+      <div class="field">
+        <label for="beschreibung">Beschreibung <span class="optional">(freiwillig)</span></label>
+        <textarea id="beschreibung" placeholder="Weitere Details, Kontext oder Erläuterungen"></textarea>
+      </div>
+
+      <input type="hidden" name="payload" id="payloadField">
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" id="submitBtn">Eintrag senden</button>
+        <span class="status" id="statusText"></span>
+      </div>
+    </form>
+
+    <iframe name="hiddenFrame" style="display:none;"></iframe>
+
+    <div class="success-box" id="successBox">
+      Dein Eintrag wurde übermittelt und erscheint in Kürze auf der Zeitleiste.
+    </div>
+  </div>
+
+  <div class="footer-link">
+    <a href="transfer-timeline.html">Zur Transfer-Timeline →</a>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById("transferForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const statusText = document.getElementById("statusText");
+  const successBox = document.getElementById("successBox");
+  const payloadField = document.getElementById("payloadField");
+  const hiddenFrame = document.querySelector('iframe[name="hiddenFrame"]');
+
+  form.addEventListener("submit", function () {
+    const payload = {
+      ereignisdatum: document.getElementById("ereignisdatum").value,
+      name: document.getElementById("name").value,
+      transferanlass: document.getElementById("transferanlass").value,
+      transferereignis: document.getElementById("transferereignis").value,
+      beschreibung: document.getElementById("beschreibung").value
+    };
+
+    payloadField.value = JSON.stringify(payload);
+    submitBtn.disabled = true;
+    statusText.textContent = "Wird gesendet …";
+    statusText.className = "status";
+    successBox.style.display = "none";
+  });
+
+  hiddenFrame.addEventListener("load", function () {
+    if (submitBtn.disabled) {
+      form.reset();
+      statusText.textContent = "";
+      successBox.style.display = "block";
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
